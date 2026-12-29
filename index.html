@@ -1,9 +1,467 @@
-<!doctype html>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maafin aku</title>
-<body style="text-align:center; font-family:sans-serif; background:#cfe3f5; padding:40px">
-  <h1>Maafin aku, ya</h1>
-  <p>Aku minta maaf sudah bikin kamu kecewa.</p>
-  <button onclick="this.textContent='Terima kasih 💛'">Aku maafkan</button>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Untuk Firda</title>
+
+<!-- Google Font Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    color-scheme: light;
+    box-sizing: border-box;
+    padding: env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    padding: 24px;
+
+    background:
+        radial-gradient(ellipse at 50% 30%,#ffd9a033,#000a 90%),
+        repeating-linear-gradient(
+            93deg,
+            #4a2a1c 0 7px,
+            #56321f 7px 9px,
+            #432517 9px 23px
+        ) fixed;
+
+    color: #24306b;
+    font: 400 1rem/1.8 'Poppins', sans-serif;
+}
+
+main {
+    margin: auto;
+    width: min(100%,24rem);
+    padding: 44px 24px 36px 48px;
+
+    transform: rotate(-1.5deg);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 34px,
+            #e58b8b 34px 36px,
+            transparent 36px
+        ),
+        repeating-linear-gradient(
+            #fffdf4 0 35px,
+            #b9cbe3 35px 36px
+        );
+
+    animation: jatuh .8s ease-out;
+
+    position: relative;
+
+    box-shadow:
+        0 1px 2px #0006,
+        0 12px 20px #0005,
+        0 36px 70px #0008;
+
+    border-radius: 2px 3px 14px 2px;
+}
+
+h1 {
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.8;
+    margin: 0;
+    animation: muncul .7s ease both;
+}
+
+p {
+    margin: 0 0 36px;
+    font-size: 1rem;
+    line-height: 2.25;
+}
+
+p span {
+    display: inline-block;
+    animation: muncul .5s ease both;
+}
+
+button {
+    font: 500 0.95rem 'Poppins', sans-serif;
+    background: none;
+    color: inherit;
+    border: 2px solid;
+    border-radius: 48% 52% 45% 55% / 60% 45% 55% 40%;
+    padding: 7px 22px;
+    cursor: pointer;
+    animation: muncul .6s 1.6s ease both;
+    transition: scale .15s;
+}
+
+button:active {
+    scale: .92;
+}
+
+@keyframes jatuh {
+    from {
+        opacity: 0;
+        transform: perspective(900px) rotateY(-70deg) translateX(-30px);
+    }
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+.hati {
+    display: block;
+    width: 64px;
+    margin: -20px auto 20px;
+    fill: none;
+    stroke: #d9536f;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 300;
+    animation: gambar 2s .8s ease both;
+}
+
+@keyframes gambar {
+    from {
+        stroke-dashoffset: 300;
+    }
+}
+
+.kelopak {
+    position: fixed;
+    top: -30px;
+    width: 14px;
+    height: 18px;
+    border-radius: 80% 0;
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            #f7b6c2,
+            #b8294a 80%
+        );
+
+    box-shadow: 2px 4px 6px #0004;
+    pointer-events: none;
+    animation: gugur 4s linear forwards;
+}
+
+@keyframes gugur {
+    to {
+        transform: translate(60px,110vh) rotate(540deg);
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+    }
+
+    .kelopak {
+        display: none;
+    }
+
+    main {
+        animation: none;
+    }
+}
+
+main::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 110px;
+    height: 30px;
+    translate: -50% 0;
+    rotate: -4deg;
+    background: #e9dcb4b8;
+    box-shadow: 0 1px 3px #0003;
+}
+
+main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: .35;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 40%,
+            #c9bda555 50%,
+            transparent 56%
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.foto {
+    display: block;
+    width: 80%;
+    margin: 0 auto 12px;
+    padding: 10px 10px 36px;
+    background: #fff;
+    box-shadow: 0 8px 20px #0004;
+    transform: rotate(3deg);
+}
+
+.tulip {
+    position: absolute;
+    right: -6px;
+    bottom: -12px;
+    width: 70px;
+    transform: rotate(14deg);
+    pointer-events: none;
+    filter: drop-shadow(4px 6px 4px #0006);
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+    <h1>Hai Cantikk</h1>
+    <p>Adaa sesuatu yang aku ingin sampein nih</p>
+    <button id="b">Apa tuh?</button>
+</main>
+
+<script>
+
+const SLIDE = [
+
+    [
+        "Ojannn Mintak maaf",
+        "aku tau udah buat kamu kesel dan sedih kmrn malem,aku minta maaf yang sebesar besarnya ya sayang",
+        "Terusin"
+    ],
+
+    [
+        "Dari kemarin",
+        "mungkin aku kmrn cape dan banyak pikiran,aku tau kok aku salah udah ngerasin kamu dan ga dengerin kamu,aku cuman takut kamu kenapa kenapa sayang maafin aku yahh",
+        "Lanjut"
+    ],
+
+    [
+        "Dimaafin ga nihh?",
+        "kalo masih kesel gapapa kok yang,aku ngerti. aku tungguin kamu yaa",
+        "Iyaa aku maafin"
+    ]
+
+];
+
+let no = 0;
+
+const m = document.querySelector("main");
+const b = document.getElementById("b");
+
+b.onclick = () => {
+
+    if (no >= SLIDE.length) {
+
+        gugur();
+
+        akhir(
+            "Makasihh sayangg",
+            "makasih udah mau maafin aku"
+        );
+
+        m.querySelector(".hati").insertAdjacentHTML(
+            "afterend",
+            '<div id="ilu" style="font-size:1.8rem;text-align:center">I love U</div><button id="lagi">Ada 1 lagi nih</button>'
+        );
+
+        document.getElementById("lagi").onclick = ajakan;
+
+        return;
+    }
+
+    const [j,i,t] = SLIDE[no++];
+
+    m.querySelector("h1").textContent = j;
+    m.querySelector("p").textContent = i;
+
+    b.textContent = t;
+
+    tulis();
+
+    m.style.animation = "none";
+    m.offsetWidth;
+    m.style.animation = "";
+
+    if (no === SLIDE.length) {
+        m.appendChild(w);
+    }
+
+};
+
+const w = document.createElement("button");
+
+w.textContent = "Aku butuh waktu";
+w.style.marginTop = "16px";
+
+w.onclick = () => akhir(
+    "Gapapa kok",
+    "ambil waktu kamu dulu yaa,aku tungguin"
+);
+
+function akhir(j,i) {
+
+    m.querySelector("h1").textContent = j;
+    m.querySelector("p").textContent = i;
+
+    b.remove();
+    w.remove();
+
+    tulis();
+
+}
+
+function tulis() {
+
+    const p = m.querySelector("p");
+
+    const kata = p.textContent.split(" ");
+
+    p.textContent = "";
+
+    kata.forEach((k,n) => {
+
+        const s = document.createElement("span");
+
+        s.textContent = k;
+        s.style.animationDelay = .3 + n * .09 + "s";
+
+        p.append(s," ");
+
+    });
+
+    m.querySelector(".hati")?.remove();
+
+    p.insertAdjacentHTML(
+        "afterend",
+        '<svg class="hati" viewBox="0 0 64 56"><path d="M32 50C10 36 4 25 7 15c3-11 19-12 25 1 6-13 22-12 25-1 3 10-3 21-25 35"/></svg>'
+    );
+
+}
+
+function gugur() {
+
+    for (let n = 0; n < 30; n++) {
+
+        const k = document.createElement("i");
+
+        k.className = "kelopak";
+        k.style.left = Math.random() * 95 + "vw";
+        k.style.animationDelay = Math.random() * 2 + "s";
+
+        document.body.appendChild(k);
+
+        setTimeout(() => k.remove(),6500);
+
+    }
+
+}
+
+tulis();
+
+// Musik mulai saat tombol pertama ditekan
+b.addEventListener("click", () =>
+    m.insertAdjacentHTML(
+        "beforeend",
+
+        location.hostname.endsWith("github.io")
+
+        ?
+
+        '<iframe src="https://www.youtube.com/embed/Ab1nJg4RKw0?playsinline=1&autoplay=1" title="Lagu buat kamu" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:200px;border:0;margin:24px 0 56px"></iframe>'
+
+        :
+
+        '<a href="https://youtu.be/Ab1nJg4RKw0" target="_blank" rel="noopener" style="display:block;margin-top:20px;color:inherit;font-size:.9rem">♪ putar lagu buat kamu</a>'
+
+    ),
+    {once:true}
+);
+
+// Tulip
+m.insertAdjacentHTML(
+    "beforeend",
+    '<svg class="tulip" viewBox="0 0 60 110"><path d="M30 45V108M30 90C14 86 8 74 7 62c14 4 21 14 23 28" fill="#5d8a5a" stroke="#5d8a5a" stroke-width="3"/><path d="M12 12l10 10 8-18 8 18 10-10c4 22-4 36-18 36S8 34 12 12z" fill="#d9536f"/></svg>'
+);
+
+// Foto kalian
+// Letakkan foto.jpg di folder yang sama dengan index.html
+const f = new Image();
+
+f.className = "foto";
+f.alt = "Foto kita";
+
+f.onload = () => m.prepend(f);
+
+f.src = "foto.jpg";
+
+function ajakan() {
+
+    document.getElementById("ilu").remove();
+    document.getElementById("lagi").remove();
+
+    m.querySelector("h1").remove();
+
+    const p = m.querySelector("p");
+
+    p.textContent = "";
+
+    tulis();
+
+    p.textContent =
+        "Nama : Fauzan Musa\n" +
+        "NIM : 24090620037\n" +
+        "Prodi : Teknik Elektronika\n\n" +
+        "Berhubungan dengan surat yang telah di acc dosen dan kaprodi,saya yang bernama diatas ingin mengajak FIRDA AULIA PUTRI untuk tahun baruan bersama pada tanggal 31 Desember 2026";
+
+    p.style.cssText =
+        "white-space:pre-line;text-align:left;animation:muncul .8s both";
+
+    m.style.animation = "none";
+    m.offsetWidth;
+    m.style.animation = "";
+
+}
+
+// Kelopak bunga otomatis
+setInterval(() => {
+
+    const k = document.createElement("i");
+
+    k.className = "kelopak";
+    k.style.left = Math.random() * 95 + "vw";
+
+    document.body.appendChild(k);
+
+    setTimeout(() => k.remove(),4500);
+
+},900);
+
+</script>
+
 </body>
+</html>

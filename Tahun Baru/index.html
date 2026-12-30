@@ -1,0 +1,1221 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A New Year Begins | 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 50% 40%, #29204d 0%, transparent 45%),
+        linear-gradient(135deg, #090b20, #17112e, #090b20);
+    overflow-x: hidden;
+}
+
+#stars, #fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#stars {
+    z-index: 0;
+}
+
+#fireworks {
+    z-index: 2;
+    display: none;
+}
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .2;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.glow.one {
+    background: #7952d8;
+    top: -100px;
+    left: -100px;
+}
+
+.glow.two {
+    background: #d69a54;
+    bottom: -150px;
+    right: -100px;
+}
+
+/* HALAMAN UTAMA */
+
+.page {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px 120px;
+    text-align: center;
+}
+
+.content {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 760px;
+    animation: appear 1.3s ease;
+}
+
+.moon {
+    font-size: 48px;
+    margin-bottom: 25px;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255,255,255,.4));
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #c7b7ed;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(36px, 7vw, 65px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #fff, #e5c8ff, #f5d7a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: #c5bfd8;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.9;
+    margin-bottom: 42px;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-bottom: 40px;
+}
+
+.time-box {
+    min-width: 95px;
+    padding: 17px 12px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 15px;
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(10px);
+}
+
+.time-box span {
+    display: block;
+    font-size: 32px;
+    font-weight: 500;
+    color: #f3d9a7;
+}
+
+.time-box small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #bdb3d5;
+}
+
+.footer {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #b9a8d9;
+}
+
+/* TOMBOL SURAT */
+
+.letter-button {
+    display: none;
+    position: relative;
+    z-index: 10;
+    margin: 35px auto 0;
+    padding: 15px 32px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #7952d8, #b88bdc);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(145,100,220,.4);
+    transition: .3s;
+}
+
+.letter-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(145,100,220,.6);
+}
+
+.letter-button.show {
+    display: inline-block;
+    position: relative;
+    z-index: 10;
+    visibility: visible;
+    opacity: 1;
+    animation: appear 1s ease;
+}
+
+/* HALAMAN SURAT */
+
+.letter-section {
+    display: none;
+    position: relative;
+    z-index: 4;
+    min-height: 100vh;
+    width: 100%;
+    padding: 60px 20px 130px;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-section.show {
+    display: flex;
+    animation: appear 1.2s ease;
+}
+
+.letter-card {
+    width: 100%;
+    max-width: 680px;
+    padding: 45px;
+    text-align: left;
+    border: 1px solid rgba(231,207,255,.2);
+    border-radius: 22px;
+    background: rgba(23,18,48,.96);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 60px rgba(0,0,0,.3);
+}
+
+.letter-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.letter-heading .small {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #c7b7ed;
+    margin-bottom: 13px;
+}
+
+.letter-heading h2 {
+    font-size: clamp(25px, 5vw, 38px);
+    font-weight: 500;
+    color: #f2d9ac;
+}
+
+.letter-body {
+    color: #e0d9ed;
+    font-size: 13px;
+    line-height: 2.1;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.letter-signature {
+    text-align: center;
+    color: #f2d9ac;
+    margin-top: 30px;
+    font-size: 18px;
+}
+
+/* MEMORY COLLAGE */
+
+.memory-section {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.memory-title {
+    color: #f2d9ac;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.memory-collage {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: 12px;
+    align-items: stretch;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.memory-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.memory-photo,
+.memory-video {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 13px;
+    border: 1px solid rgba(231,207,255,.25);
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+}
+
+.memory-photo {
+    aspect-ratio: 16 / 9;
+    filter: grayscale(100%);
+    transition: filter .5s ease;
+}
+
+.memory-video {
+    height: 100%;
+    aspect-ratio: 9 / 16;
+    background: #090b20;
+}
+
+.memory-caption {
+    color: #aaa0c4;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+    position: fixed;
+    z-index: 10;
+    bottom: 20px;
+    right: 20px;
+    width: 280px;
+    padding: 15px;
+    border-radius: 18px;
+    background: rgba(20,17,43,.97);
+    border: 1px solid rgba(221,190,255,.25);
+    box-shadow: 0 8px 35px rgba(0,0,0,.4);
+    backdrop-filter: blur(15px);
+}
+
+.music-heading {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: #ead9ff;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+.song-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.song-cover {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7952d8, #d69a54);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.song-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+}
+
+.song-details strong {
+    font-size: 11px;
+    color: white;
+}
+
+.song-details small {
+    font-size: 10px;
+    color: #aaa0c4;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.music-controls button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a77bea, #e2b879);
+    color: #17112e;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#musicStatus {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #d6c8ef;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    color: #bdb3d5;
+    font-size: 9px;
+}
+
+#progress {
+    flex: 1;
+    width: 100%;
+    accent-color: #d6b4ff;
+    cursor: pointer;
+}
+
+.music-caption {
+    text-align: center;
+    margin-top: 9px;
+    font-size: 9px;
+    color: #aaa0c4;
+    letter-spacing: 1px;
+}
+
+/* ANIMASI */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .time-box {
+        min-width: 70px;
+        padding: 12px 8px;
+    }
+
+    .time-box span {
+        font-size: 25px;
+    }
+
+    .countdown {
+        gap: 8px;
+    }
+
+    .letter-card {
+        padding: 28px 22px;
+    }
+
+    .letter-body {
+        font-size: 12px;
+    }
+
+    .music-player {
+        width: 250px;
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .memory-collage {
+        gap: 9px;
+    }
+
+    .memory-photos {
+        gap: 9px;
+    }
+
+    .memory-photo,
+    .memory-video {
+        border-radius: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+
+<!-- OPENING DAN COUNTDOWN -->
+
+<main class="page" id="mainPage">
+
+    <div class="content">
+
+        <div class="moon">🌙</div>
+
+        <p class="eyebrow">A SPECIAL MOMENT FOR US</p>
+
+        <h1 id="mainTitle">A New Year Begins</h1>
+
+        <p class="subtitle" id="mainSubtitle">
+            One more year, another beautiful chapter with you.
+        </p>
+
+        <div class="countdown" id="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p class="footer" id="footerText">
+            MADE WITH LOVE FOR YOU ❤️
+        </p>
+
+        <button
+            type="button"
+            class="letter-button"
+            id="openLetterButton"
+            onclick="openLetter()">
+            OPEN YOUR LETTER ❤️
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- SURAT -->
+
+<section class="letter-section" id="letterSection">
+
+    <article class="letter-card">
+
+        <div class="letter-heading">
+            <p class="small">A LITTLE MESSAGE FOR YOU</p>
+            <h2>A Little Wish for Us</h2>
+        </div>
+
+        <div class="letter-body">🎉 HAPPY NEW YEARS 2027 🎉
+
+Haii sayangggg
+
+Pertama tama aku mo ngucapinnn banyak terimakasih udah mewarnai hidupkuu di tahun 2026 yang lalu,makasih udah selalu ada dan hadir disetiap senang dan kesalku,makasih tdk pergi ketika orang lain menjauh.
+
+sayanggg mungkinnn aku gbisa berkata panjang kali lebar kali tinggi,aku cuman mo bilang I LOVE YOU SO MUCH
+
+aku sayang kamu selalu,dari awal kita ketemu sampai di hari ini aku selalu sayang kamuuuu sayangg🫶🫶
+
+aku minta maaf untuk semuaa hall yang aku perbuat sama kamu di tahun kmrn entah disengaja atau tida aku minta maaf sama kamu sayang🥲
+
+whist ku di tahun ini cuman 1 semogaa kita selalu bersama sama terus kapanpun dimanapun selalu bersama mengakar lebih kuat bahagia buang sedihnya,intinyaa selalu bahagiaa bersamaaaa
+
+ntar kalo masih bingung ojan pasti spontan bacanyaa langsung real haha 😭
+
+❤️❤️I LOVE YOU ❤️❤️</div>
+
+
+        <!-- KOLEKSI FOTO DAN VIDEO -->
+
+        <div class="memory-section">
+
+            <h3 class="memory-title">
+                OUR LITTLE MEMORIES ✨
+            </h3>
+
+            <div class="memory-collage">
+
+                <!-- FOTO KIRI -->
+
+                <div class="memory-photos">
+
+                    <img
+                        src="1.jpeg"
+                        alt="Our first memory"
+                        class="memory-photo">
+
+                    <img
+                        src="2.jpeg"
+                        alt="Our second memory"
+                        class="memory-photo">
+
+                </div>
+
+                <!-- VIDEO KANAN -->
+
+                <video
+                    id="memoryVideo"
+                    class="memory-video"
+                    src="3.mp4"
+                    controls
+                    muted
+                    autoplay
+                    playsinline
+                    preload="auto">
+                </video>
+
+            </div>
+
+            <p class="memory-caption">
+                LITTLE MOMENTS, BEAUTIFUL MEMORIES ❤️
+            </p>
+
+        </div>
+
+
+        <div class="letter-signature">
+            With Love ❤️
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- AUDIO -->
+
+<audio id="ourSong" preload="auto">
+    <source
+        src="ABBA - Thank You For The Music (Lyrics) - Young Pilgrim Music.mp3"
+        type="audio/mpeg">
+</audio>
+
+
+<!-- MINI PLAYER -->
+
+<div class="music-player">
+
+    <div class="music-heading">
+        <span>♫</span>
+        <span>OUR LITTLE SOUNDTRACK</span>
+    </div>
+
+    <div class="song-info">
+
+        <div class="song-cover">♫</div>
+
+        <div class="song-details">
+            <strong>Thank You For The Music</strong>
+            <small>ABBA</small>
+        </div>
+
+    </div>
+
+    <div class="music-controls">
+
+        <button
+            type="button"
+            id="playButton"
+            onclick="toggleMusic()">▶</button>
+
+        <span id="musicStatus">WAITING FOR THE LETTER</span>
+
+    </div>
+
+    <div class="progress-container">
+
+        <span id="currentTime">0:46</span>
+
+        <input
+            type="range"
+            id="progress"
+            value="0"
+            min="0"
+            max="100"
+            step="0.1">
+
+        <span id="duration">0:00</span>
+
+    </div>
+
+    <p class="music-caption">A SONG JUST FOR US ✨</p>
+
+</div>
+
+
+<script>
+
+// ====================================
+// ELEMENT
+// ====================================
+
+const song = document.getElementById("ourSong");
+const playButton = document.getElementById("playButton");
+const musicStatus = document.getElementById("musicStatus");
+const progress = document.getElementById("progress");
+const memoryVideo = document.getElementById("memoryVideo");
+
+const START_POSITION = 46;
+
+let letterOpened = false;
+let celebrationStarted = false;
+let fireworksActive = false;
+let fireworkInterval = null;
+let particles = [];
+
+
+// ====================================
+// COUNTDOWN
+// ====================================
+
+const targetDate =
+    new Date("2027-01-01T00:00:00+07:00").getTime();
+
+// Untuk mengetes sekarang, ganti sementara dengan:
+// const targetDate = Date.now() + 10000;
+
+function updateCountdown() {
+
+    const now = Date.now();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+
+        if (!celebrationStarted) {
+            startCelebration();
+        }
+
+        return;
+    }
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
+
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+    );
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// ====================================
+// BINTANG
+// ====================================
+
+const starsCanvas = document.getElementById("stars");
+const starsCtx = starsCanvas.getContext("2d");
+
+let stars = [];
+
+function resizeStars() {
+
+    starsCanvas.width = window.innerWidth;
+    starsCanvas.height = window.innerHeight;
+
+    stars = [];
+
+    for (let i = 0; i < 130; i++) {
+
+        stars.push({
+            x: Math.random() * starsCanvas.width,
+            y: Math.random() * starsCanvas.height,
+            radius: Math.random() * 1.5,
+            alpha: Math.random(),
+            speed: Math.random() * 0.015 + 0.003
+        });
+
+    }
+}
+
+function drawStars() {
+
+    starsCtx.clearRect(
+        0,
+        0,
+        starsCanvas.width,
+        starsCanvas.height
+    );
+
+    stars.forEach(star => {
+
+        star.alpha += star.speed;
+
+        if (star.alpha >= 1 || star.alpha <= 0.1) {
+            star.speed *= -1;
+        }
+
+        starsCtx.beginPath();
+
+        starsCtx.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+        );
+
+        starsCtx.fillStyle =
+            `rgba(255,255,255,${star.alpha})`;
+
+        starsCtx.fill();
+
+    });
+
+    requestAnimationFrame(drawStars);
+}
+
+function resizeAll() {
+    resizeStars();
+    resizeFireworks();
+}
+
+window.addEventListener("resize", resizeAll);
+
+resizeStars();
+drawStars();
+
+
+// ====================================
+// FIREWORKS
+// ====================================
+
+const fireCanvas = document.getElementById("fireworks");
+const fireCtx = fireCanvas.getContext("2d");
+
+function resizeFireworks() {
+
+    fireCanvas.width = window.innerWidth;
+    fireCanvas.height = window.innerHeight;
+
+}
+
+resizeFireworks();
+
+function createFirework(x, y) {
+
+    const colors = [
+        "#f5d7a0",
+        "#d9b5ff",
+        "#ffffff",
+        "#ffb6c1",
+        "#a9d8ff"
+    ];
+
+    const color =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    for (let i = 0; i < 65; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: color,
+            size: Math.random() * 2 + 1
+        });
+
+    }
+}
+
+function animateFireworks() {
+
+    if (!fireworksActive) return;
+
+    fireCtx.fillStyle = "rgba(9,11,32,0.18)";
+
+    fireCtx.fillRect(
+        0,
+        0,
+        fireCanvas.width,
+        fireCanvas.height
+    );
+
+    particles.forEach((p, index) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.025;
+        p.alpha -= 0.012;
+
+        fireCtx.globalAlpha = Math.max(0, p.alpha);
+        fireCtx.fillStyle = p.color;
+
+        fireCtx.beginPath();
+
+        fireCtx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
+
+        fireCtx.fill();
+
+        if (p.alpha <= 0) {
+            particles.splice(index, 1);
+        }
+
+    });
+
+    fireCtx.globalAlpha = 1;
+
+    requestAnimationFrame(animateFireworks);
+}
+
+function startCelebration() {
+
+    if (celebrationStarted) return;
+
+    celebrationStarted = true;
+    fireworksActive = true;
+
+    fireCanvas.style.display = "block";
+
+    document.getElementById("mainTitle").textContent =
+        "Happy New Year 2027!";
+
+    document.getElementById("mainSubtitle").textContent =
+        "A new chapter begins. May this year bring us more beautiful memories.";
+
+    document.getElementById("footerText").textContent =
+        "CHEERS TO ANOTHER YEAR WITH YOU ❤️";
+
+    document.getElementById("countdown").style.display = "none";
+
+    const openButton =
+        document.getElementById("openLetterButton");
+
+    openButton.style.display = "inline-block";
+    openButton.classList.add("show");
+
+    createFirework(
+        fireCanvas.width * 0.5,
+        fireCanvas.height * 0.35
+    );
+
+    animateFireworks();
+
+    fireworkInterval = setInterval(() => {
+
+        if (!fireworksActive) {
+            clearInterval(fireworkInterval);
+            return;
+        }
+
+        createFirework(
+            Math.random() * fireCanvas.width,
+            Math.random() * fireCanvas.height * 0.65
+        );
+
+    }, 650);
+}
+
+
+// ====================================
+// BUKA SURAT
+// ====================================
+
+function openLetter() {
+
+    if (letterOpened) return;
+
+    letterOpened = true;
+
+    const mainPage = document.getElementById("mainPage");
+    const letterSection = document.getElementById("letterSection");
+
+    mainPage.style.display = "none";
+
+    letterSection.style.display = "flex";
+    letterSection.classList.add("show");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    fireworksActive = false;
+
+    if (fireworkInterval) {
+        clearInterval(fireworkInterval);
+    }
+
+    fireCanvas.style.display = "none";
+
+    // MUSIK MULAI DARI DETIK 46
+    startSongFromLetter();
+
+    // VIDEO OTOMATIS DIPUTAR SAAT SURAT DIBUKA
+    memoryVideo.muted = true;
+
+    memoryVideo.play().catch(error => {
+        console.log("Video autoplay tidak berhasil:", error);
+    });
+}
+
+
+// ====================================
+// MUSIK MULAI DETIK 46
+// ====================================
+
+function startSongFromLetter() {
+
+    musicStatus.textContent = "LOADING MUSIC...";
+
+    if (song.readyState >= 1) {
+
+        song.currentTime = Math.min(
+            START_POSITION,
+            song.duration
+        );
+
+        playSong();
+
+        return;
+    }
+
+    const onMetadata = () => {
+
+        song.currentTime = Math.min(
+            START_POSITION,
+            song.duration
+        );
+
+        playSong();
+
+    };
+
+    song.addEventListener(
+        "loadedmetadata",
+        onMetadata,
+        { once: true }
+    );
+
+    song.load();
+}
+
+
+// ====================================
+// PLAY SONG
+// ====================================
+
+function playSong() {
+
+    song.play().then(() => {
+
+        playButton.textContent = "Ⅱ";
+        musicStatus.textContent = "NOW PLAYING";
+
+    }).catch(error => {
+
+        console.error("Music playback error:", error);
+
+        musicStatus.textContent = "PRESS PLAY TO LISTEN";
+
+    });
+}
+
+
+// ====================================
+// PLAY / PAUSE
+// ====================================
+
+function toggleMusic() {
+
+    if (song.paused) {
+
+        if (letterOpened && song.currentTime < START_POSITION) {
+            song.currentTime = START_POSITION;
+        }
+
+        playSong();
+
+    } else {
+
+        song.pause();
+
+        playButton.textContent = "▶";
+        musicStatus.textContent = "PAUSED";
+
+    }
+}
+
+
+// ====================================
+// FORMAT WAKTU
+// ====================================
+
+function formatTime(seconds) {
+
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+
+    return minutes + ":" + String(secs).padStart(2, "0");
+}
+
+
+// ====================================
+// PROGRESS BAR
+// ====================================
+
+song.addEventListener("loadedmetadata", () => {
+
+    document.getElementById("duration").textContent =
+        formatTime(song.duration);
+
+});
+
+song.addEventListener("timeupdate", () => {
+
+    document.getElementById("currentTime").textContent =
+        formatTime(song.currentTime);
+
+    if (Number.isFinite(song.duration) && song.duration > 0) {
+
+        progress.value =
+            (song.currentTime / song.duration) * 100;
+
+    }
+
+});
+
+progress.addEventListener("input", () => {
+
+    if (Number.isFinite(song.duration) && song.duration > 0) {
+
+        song.currentTime =
+            (progress.value / 100) * song.duration;
+
+    }
+
+});
+
+song.addEventListener("ended", () => {
+
+    playButton.textContent = "▶";
+    musicStatus.textContent = "PLAY OUR SONG";
+
+});
+
+song.addEventListener("error", () => {
+
+    musicStatus.textContent = "AUDIO FILE NOT FOUND";
+
+    console.error(
+        "MP3 tidak ditemukan. Periksa nama dan lokasi file."
+    );
+
+});
+
+</script>
+
+</body>
+</html>
